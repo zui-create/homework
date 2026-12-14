@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>助人工作適性與學習需求自我檢測</title>
+<meta name="claude:search" content="給對助人工作有興趣的高中生與心理、諮商、輔導、社工相關科系大學生使用的線上自我檢測。共十五題，作答後顯示總分解讀、七大面向分布、各題解析、補強方向與國內心理及社工相關系所。以大色塊設計，參考心理出版社書籍的沉穩配色。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap">
+<style>
+/*
+ 設計說明（配色依據）
+ 無法於執行環境直接讀取心理出版社商品頁封面像素，因此以心理出版社專業書籍封面的調性為基準：
+ 深海軍藍／墨綠作為沉穩主色（學術與信任感），暖芥黃作為人文溫度的輔色，
+ 鼠尾草綠與霧藍作為安定的大色塊背景，磚紅僅作少量強調。整體為高對比、低彩度。
+ 版面採大色塊分區：每個區塊使用單一底色，以直角邊界與大面積留白建立層次。
+ 本網站不使用任何 Emoji。
+*/
+:root{
+  --ink:#14303d; --ink-2:#1f4a5c; --mustard:#e2b13c; --sage:#8fb09b; --mist:#d9e6ea; --brick:#b5503c;
+  --bg:#f1f5f4; --surface:#ffffff; --text:#14303d; --muted:#4a6571; --line:#14303d;
+  --on-ink:#f1f5f4; --on-mustard:#14303d; --on-sage:#14303d; --on-mist:#14303d;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1f27; --surface:#173441; --text:#e8f0f2; --muted:#a9bec6; --line:#e8f0f2;
+    --mist:#22434f; --on-mist:#e8f0f2;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1f27; --surface:#173441; --text:#e8f0f2; --muted:#a9bec6; --line:#e8f0f2;
+  --mist:#22434f; --on-mist:#e8f0f2;
+}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.8;font-size:17px}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;line-height:1.35;margin:0}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.block{padding:64px 0}
+.b-ink{background:var(--ink);color:var(--on-ink)}
+.b-mustard{background:var(--mustard);color:var(--on-mustard)}
+.b-sage{background:var(--sage);color:var(--on-sage)}
+.b-mist{background:var(--mist);color:var(--on-mist)}
+.b-brick{background:var(--brick);color:#fff}
+.btn{display:inline-block;border:3px solid var(--ink);background:var(--ink);color:var(--on-ink);padding:14px 32px;font-weight:700;border-radius:0;transition:background .15s,color .15s}
+.btn:hover{background:var(--mustard);color:var(--ink)}
+.btn.alt{background:transparent;color:inherit;border-color:currentColor}
+.btn.alt:hover{background:var(--mustard);color:var(--ink);border-color:var(--ink)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.b-ink .btn{background:var(--mustard);color:var(--ink);border-color:var(--mustard)}
+.b-ink .btn:hover{background:var(--on-ink);border-color:var(--on-ink)}
+.b-ink .btn.alt{background:transparent;color:var(--on-ink);border-color:var(--on-ink)}
+.b-ink .btn.alt:hover{background:var(--on-ink);color:var(--ink)}
+.topbar{background:var(--ink);color:var(--on-ink);padding:16px 0;font-weight:700}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:900;margin-bottom:20px}
+.hero p{max-width:34em;font-size:19px;margin:0 0 28px}
+.split{display:grid;grid-template-columns:1.2fr 1fr}
+.split>div{padding:56px 40px}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.facts li{border-top:3px solid var(--ink);padding-top:12px}
+.facts strong{display:block;font-family:"Noto Serif TC",serif;font-size:20px}
+.dims{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
+.dims li{border:2px solid currentColor;padding:4px 14px;font-weight:500}
+.notice{font-size:15px;color:var(--muted);margin-top:20px}
+.b-ink .notice,.b-brick .notice{color:inherit;opacity:.85}
+/* quiz */
+.progress{height:14px;background:var(--mist);border:2px solid var(--ink)}
+.progress i{display:block;height:100%;background:var(--brick);width:0;transition:width .25s}
+.qhead{padding:40px 0 36px}
+.qhead .tag{display:inline-block;background:var(--ink);color:var(--on-ink);padding:2px 16px;font-weight:700;margin-bottom:14px}
+.qhead h2{font-size:clamp(22px,3.4vw,32px);font-weight:900}
+.opts{display:grid;gap:14px;margin:36px 0;border:0;padding:0}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:18px 22px;background:var(--surface);border:3px solid var(--line);transition:background .12s}
+.opt b{display:grid;place-items:center;width:44px;height:44px;background:var(--mist);color:var(--on-mist);font-family:"Noto Serif TC",serif;font-size:20px}
+.opt:hover span{background:var(--mist);color:var(--on-mist)}
+.opt input:checked+span{background:var(--ink);color:var(--on-ink)}
+.opt input:checked+span b{background:var(--mustard);color:var(--ink)}
+.opt input:focus-visible+span{outline:3px solid var(--brick);outline-offset:3px}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:64px}
+.hint{color:var(--muted);min-height:1.8em;margin:0 0 -16px}
+/* results */
+.score{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(72px,14vw,150px);line-height:1}
+.score small{font-size:.28em;font-weight:600}
+.read{display:grid;gap:18px;max-width:46em}
+.read h3{font-size:26px}
+.read p{margin:0}
+.read strong{display:block}
+.bars{display:grid;gap:14px;margin-top:28px}
+.bar{display:grid;grid-template-columns:150px 1fr 60px;gap:14px;align-items:center}
+.bar .track{height:26px;background:var(--surface);border:2px solid var(--line)}
+.bar .fill{height:100%;background:var(--ink-2)}
+.bar.low .fill{background:var(--brick)}
+.bar .num{text-align:right;font-weight:700}
+.actions{display:grid;grid-template-columns:repeat(3,1fr)}
+.actions button{border:0;border-radius:0;padding:44px 28px;text-align:left;font-family:"Noto Serif TC",serif;font-size:22px;font-weight:900;display:flex;flex-direction:column;gap:8px;min-height:190px;justify-content:flex-end}
+.actions button span{font-family:"Noto Sans TC",sans-serif;font-size:15px;font-weight:400}
+.actions button:hover{filter:brightness(1.08)}
+.actions .a1{background:var(--sage);color:var(--on-sage)}
+.actions .a2{background:var(--mustard);color:var(--on-mustard)}
+.actions .a3{background:var(--ink-2);color:#fff}
+.src{font-size:15px}
+/* modal */
+.overlay{position:fixed;inset:0;z-index:1000;background:rgba(10,24,31,.78);display:none;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.overlay.open{display:flex}
+.dialog{position:relative;z-index:1001;background:var(--surface);color:var(--text);width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;border:4px solid var(--ink)}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;background:var(--ink);color:var(--on-ink)}
+.dhead h2{font-size:22px}
+.dclose{background:var(--mustard);color:var(--ink);border:0;border-radius:0;padding:8px 18px;font-weight:700}
+.dbody{overflow:auto;padding:24px;-webkit-overflow-scrolling:touch}
+.item{border-top:3px solid var(--ink);padding:18px 0}
+.item:first-child{border-top:0;padding-top:0}
+.item h3{font-size:19px;margin-bottom:8px}
+.item p{margin:6px 0}
+.chip{display:inline-block;background:var(--mist);color:var(--on-mist);padding:0 12px;margin:2px 6px 2px 0;font-size:14px;font-weight:700}
+.chip.me{background:var(--ink);color:var(--on-ink)}
+.callout{background:var(--mist);color:var(--on-mist);padding:14px 18px;margin-bottom:20px;font-size:15px}
+.tablewrap{overflow-x:auto;margin-bottom:28px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{border:2px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--on-ink)}
+.dbody h3.grp{font-size:21px;background:var(--sage);color:var(--on-sage);padding:8px 16px;margin-bottom:12px}
+.dbody h3.grp.sci{background:var(--mustard);color:var(--on-mustard)}
+footer{background:var(--ink);color:var(--on-ink);padding:36px 0;font-size:15px}
+@media (max-width:760px){
+  .split,.actions{grid-template-columns:1fr}
+  .split>div{padding:40px 24px}
+  .bar{grid-template-columns:1fr 54px}.bar .lbl{grid-column:1/-1}
+  .actions button{min-height:130px}
+  .block{padding:44px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><span>助人工作適性與學習需求自我檢測</span><span>參考《助人工作者的養成歷程與實務》第二版</span></div></div>
+
+<main>
+<!-- 首頁 -->
+<section id="viewIntro">
+  <div class="split hero">
+    <div class="b-mustard">
+      <h1>你適合助人工作嗎？先看看自己現在的樣子</h1>
+      <p>十五題情境題，幫你看見自己在興趣、動機、特質、價值觀、個人議題、界線與倫理上的現況，並找出接下來可以多學習的方向。</p>
+      <button class="btn" id="btnStart" type="button">開始檢測</button>
+      <p class="notice">約需 5 至 8 分鐘。依平時最自然的反應作答，沒有標準答案。</p>
+    </div>
+    <div class="b-ink">
+      <ul class="facts">
+        <li><strong>適用對象</strong>對助人工作有興趣的高中生，以及心理、諮商、輔導、社會工作或相關人群服務科系的大學生。</li>
+        <li><strong>量表依據</strong>Marianne Schneider Corey、Gerald Corey 合著，楊蓓校閱，《助人工作者的養成歷程與實務（第二版）》，心理出版社。</li>
+        <li><strong>結果用途</strong>這是自我探索工具，不是心理診斷，也不能決定你適不適合某個職業。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="b-sage block" style="padding:40px 0">
+    <div class="wrap">
+      <h2 style="font-size:24px">七大核心面向</h2>
+      <ul class="dims"><li>興趣</li><li>助人動機</li><li>個人特質</li><li>多元文化價值觀</li><li>個人議題處理</li><li>界線處理</li><li>倫理與道德觀</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 測驗 -->
+<section id="viewQuiz" hidden>
+  <div class="b-mist" style="padding:24px 0">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px"><span id="qCount">第 1 題</span><span id="qPct">0%</span></div>
+      <div class="progress" role="progressbar" aria-label="作答進度" aria-valuemin="0" aria-valuemax="15" id="progressBar"><i id="progressFill"></i></div>
+    </div>
+  </div>
+  <div id="qBlock" class="b-sage qhead">
+    <div class="wrap">
+      <span class="tag" id="qTag"></span>
+      <h2 id="qText" tabindex="-1"></h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <form id="qForm" onsubmit="return false">
+      <fieldset class="opts" id="qOpts"><legend class="sr" style="position:absolute;left:-9999px">請選擇一個選項</legend></fieldset>
+    </form>
+    <p class="hint" id="qHint" role="status"></p>
+    <div class="nav">
+      <button class="btn alt" id="btnPrev" type="button" style="color:var(--text)">上一題</button>
+      <button class="btn" id="btnNext" type="button" disabled>下一題</button>
+    </div>
+  </div>
+</section>
+
+<!-- 結果 -->
+<section id="viewResult" hidden>
+  <div class="b-ink block">
+    <div class="wrap">
+      <p style="margin:0 0 8px;font-weight:700">你的總分</p>
+      <div class="score"><span id="rScore">0</span><small> / 60 分</small></div>
+      <h2 id="rTitle" style="font-size:clamp(24px,4vw,36px);margin-top:16px"></h2>
+    </div>
+  </div>
+  <div class="b-mist block">
+    <div class="wrap read">
+      <div><h3>結果解讀</h3><p id="rRead"></p></div>
+      <div><h3>學習建議</h3><p id="rAdvice"></p></div>
+      <p class="notice" style="color:inherit;opacity:.8">此結果僅反映你此刻的作答狀態，會隨經驗與成長改變，建議把它當作一張起點地圖。</p>
+    </div>
+  </div>
+  <div class="b-sage block">
+    <div class="wrap">
+      <h2 style="font-size:28px">七大核心面向得分比例</h2>
+      <p style="margin:8px 0 0">比例為該面向實際得分占滿分的百分比。顏色較紅者為相對較低的 1 至 2 個面向，可作為近期學習重點（第 15 題為綜合反思，不計入單一面向）。</p>
+      <div class="bars" id="rBars"></div>
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" class="a1" id="btnAnalysis" aria-haspopup="dialog">各題評估解析<span>看每一題的解析、你的選擇與選項加權說明</span></button>
+    <button type="button" class="a2" id="btnReinforce" aria-haspopup="dialog">補強方向參考<span>依七大面向整理的學習與練習方向</span></button>
+    <button type="button" class="a3" id="btnSchools" aria-haspopup="dialog">國內心理及社工相關系所<span>文組取向與理組取向分開列出，附 ColleGo! 連結</span></button>
+  </div>
+  <div class="b-brick block" style="padding:40px 0">
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center">
+      <p style="margin:0;max-width:34em">想換個想法再作答一次，可以重新測驗；原本的作答不會保留。</p>
+      <button class="btn alt" id="btnRestart" type="button" style="color:#fff">重新測驗</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px">本檢測為自我探索工具，不具診斷或錄取預測效力。若你正感到困擾，建議向學校輔導室、諮商心理師或你信任的師長尋求協助。</p>
+    <p style="margin:0">參考書目：Marianne Schneider Corey、Gerald Corey 著，楊蓓校閱，《助人工作者的養成歷程與實務（第二版）》，心理出版社，ISBN 9786267533222。</p>
+    <p style="margin:6px 0 0"><a href="https://www.psy.com.tw/ec99/ushop20128/goodsdescr.asp?category_id=146&amp;parent_id=0&amp;prod_id=21145" target="_blank" rel="noopener">心理出版社書籍頁面</a></p>
+  </div>
+</footer>
+
+<!-- 共用對話框 -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dTitle" tabindex="-1">
+    <div class="dhead"><h2 id="dTitle"></h2><button type="button" class="dclose" id="dClose">關閉</button></div>
+    <div class="dbody" id="dBody"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ---------- 資料 ---------- */
+var DIMS = ["興趣","助人動機","個人特質","多元文化價值觀","個人議題處理","界線處理","倫理與道德觀"];
+var COLORS = ["b-sage","b-mustard","b-mist","b-sage","b-mustard","b-mist","b-sage"];
+var Q = [
+ {d:0,q:"當你在日常生活中聽到朋友、同學或家人分享困擾、挫折或人生抉擇時，你最自然的反應是什麼？",
+  o:[["願意聽一聽，但通常覺得這只是聊天的一部分，不太會去想對方內心真正卡住的地方。",2],["容易覺得有點沉重或不知道怎麼接話，心裡常想趕快轉移話題或找別人幫忙。",1],["就算沒有立刻想出解法，也會想知道這件事對他來說到底意味著什麼，順著他的脈絡聽下去。",4],["很想幫對方想出好方法或解決步驟，常在聽完後急著提出建議。",3]],
+  a:"有效能的助人者對「人的內在經驗與生命歷程」具有真實且持久的興趣，而不僅是急著當「問題解決者」或被動應付；能傾聽、好奇並陪伴他人探索，比單純給建議更貼近助人工作的核心。"},
+ {d:0,q:"面對助人工作需要長時間閱讀理論、參與團體反思、書寫逐字稿或進行實地見習，你對這些養成歷程的看法是？",
+  o:[["覺得雖然有點辛苦，但只要跟喜歡的人互動有關，就願意撐過去。",3],["有時候寫反思或看理論也會覺得腦袋打結，但還是滿想知道這些訓練會帶我看到什麼不一樣的自己。",4],["我比較喜歡直接憑直覺或熱血去幫助別人，對抽象理論和反覆檢討自己覺得沒必要甚至排斥。",1],["目前還不太清楚這些訓練在做什麼，只覺得可能是為了拿學分或未來找工作才要學。",2]],
+  a:"助人專業的養成兼具「個人自我探索」與「專業知識技能學習」。將自我覺察與專業訓練視為成長歷程，有助於在面對養成階段的不確定性時保持投入。"},
+ {d:1,q:"如果仔細問自己「為什麼想走進助人工作」，下列哪一個念頭最貼近你目前的內在動機？",
+  o:[["我希望透過幫助別人，讓大家肯定我很善良、很有能力，或在關係中覺得自己被需要。",1],["對人的故事有興趣、也想幫上一點忙，但偶爾也會問自己是不是在滿足某種好奇或想被感謝的心態。",4],["我曾經走過低潮，很想用自己的經驗去拉別人一把，讓他們少受一點苦。",3],["我覺得這個領域聽起來很有意義，或是家人、師長建議我可以考慮看看。",2]],
+  a:"《助人工作者的養成歷程與實務》強調助人者需檢視「助人動機」與「從工作中得到什麼」。若過度依賴他人的感謝或改變來確認自我價值，容易產生挫折或控制感；健康的動機包含關懷他人與誠實面對自我需求。"},
+ {d:1,q:"當你花了很多心力陪伴某位陷入低潮的同學，但對方卻遲遲沒有做出改變，甚至又回到原本的困境時，你心裡通常會怎麼想？",
+  o:[["會覺得有點洩氣，心想「既然你不聽，那我也沒辦法了」，之後可能不想再管。",2],["會自責是不是自己還不夠會安慰人，或是覺得自己講得不夠有力。",3],["會覺得很委屈甚至生氣，覺得我為你付出這麼多，你怎麼不珍惜或聽我的話？",1],["還是會覺得可惜或有點無力，但知道每個人轉彎的時間不一樣，勉強推一把也未必有用。",4]],
+  a:"助人歷程中，案主有權決定自己的步調與選擇。助人者若把案主的未改變視為個人失敗或付出未獲回報，容易陷入耗竭或權力拉扯；接納改變的緩慢與尊重自主性是重要功課。"},
+ {d:2,q:"在與他人互動或小組討論中，當氣氛出現模糊、沉默或不同意見時，你通常如何應對？",
+  o:[["安靜一陣子其實還好，不會急著把話填滿，先看看大家在想什麼、卡在哪裡再說。",4],["通常會順著多數人的意見附和，避免場面尷尬或起衝突。",2],["很容易感到焦躁不安，急著把話題拉回有標準答案或有共識的地方，否則會覺得很卡。",1],["會想跳出來主導氣氛、炒熱場面，確保大家看起來都很自在。",3]],
+  a:"助人工作充滿不確定性與模糊地帶，強求立刻有標準答案或急於安撫場面，有時會壓縮他人探索的空間。具備一定程度的模糊容忍度與情緒穩定度，有助於陪伴複雜歷程。"},
+ {d:2,q:"當有人對你的想法提出質疑、或指出你在溝通中有盲點時，你第一時間的內在反應比較接近哪一種？",
+  o:[["表面上笑笑帶過，心裡卻可能覺得被否定、有點受傷，需要花時間消化。",2],["立刻覺得被攻擊或誤解，很想馬上解釋、反駁或證明自己是對的。",1],["心裡難免會先縮一下或想辯解，但通常過一會兒能聽進去，把對方的話當作另一種視角。",4],["很容易全盤接受對方的說法，覺得一定是自己做得不夠好。",3]],
+  a:"自我覺察與開放性是助人者的重要特質。既不因防衛而封閉自己，也不因過度自貶而失去立足點，才能在督導、團隊合作與人際互動中持續成長。"},
+ {d:3,q:"面對與自己成長背景、宗教信仰、性別認同、家庭型態或社經處境截然不同的人，你怎麼看待彼此的差異？",
+  o:[["我覺得大家其實都差不多，只要用同一套好心、理性的方式對待每個人就夠了。",2],["我習慣的作法只是我長大的方式，遇到跟自己很不一樣的人，會想先聽聽他們平常面對的是什麼環境。",4],["有些價值觀或生活方式我真的難以認同，覺得他們如果調整一下想法，生活會順很多。",1],["我很尊重差異，也很想多了解，但有時遇到文化或價值衝突時，不知道怎麼拿捏才不會失禮。",3]],
+  a:"多元文化觀點要求助人者先覺察自身的文化預設與偏見，理解脈絡與結構因素對個人的影響，而不是用單一價值標準衡量所有人的選擇或困擾。"},
+ {d:3,q:"當一位求助者的生命選擇（例如職涯方向、婚姻家庭決定或面對壓迫的方式）與你從小被教導的價值觀明顯不同時，你會如何看待？",
+  o:[["心裡會覺得有些意外，但會提醒自己不要把我的價值觀強加在別人身上。",3],["會覺得他的選擇不夠成熟或太偏激，忍不住想用我的經驗提醒他這樣走會有風險。",1],["會先停下來想想為什麼自己這麼在意，再看看這個決定對他現在的生活來說代表什麼，不急著說對錯。",4],["會覺得既然價值觀差太多，可能很難真正理解他，乾脆保持距離比較安全。",2]],
+  a:"助人者不可能完全沒有價值觀，但關鍵在於「覺察自己的價值觀如何影響助人歷程」，不把個人價值強加於人，也不因差異而退縮或批判。"},
+ {d:4,q:"回顧你的原生家庭經驗或過往重要的依附關係，你目前對它們如何影響你的情緒與人際互動有什麼樣的理解？",
+  o:[["我滿常發現自己某些情緒或脾氣其實跟家裡的相處有關，有些地方還在慢慢摸索，有需要時也會找人聊聊。",4],["我覺得過去的事都過去了，只要專注在現在和未來就好，不太需要回頭看原生家庭。",2],["一想到某些家庭經驗或舊傷就會很有情緒，甚至覺得自己還沒準備好面對，但平常盡量不去想。",1],["我知道家庭對我有影響，也隱約感覺某些卡關跟過去有關，但還不太清楚具體是哪些模式在運作。",3]],
+  a:"《助人工作者的養成歷程與實務》特別強調原生家庭與發展轉變對助人者的影響。尚未被覺察的個人議題，容易在助人歷程中投射到案主身上，因此及早覺察並尋求適當支持至關重要。"},
+ {d:4,q:"當你處於課業壓力大、人際受挫或生命轉折期時，你通常如何照顧自己的身心狀態？",
+  o:[["有時候會忙到忘記休息，但累到一定程度時，會找朋友聊聊、睡覺或做些放鬆的事讓自己喘口氣。",3],["快撐不住的時候通常會先察覺到，會刻意留一點獨處或休息的時間，真的卡關也會向身邊信任的人求助。",4],["常常硬撐、熬夜或壓抑情緒，覺得只要撐過去就好，直到身體出狀況或情緒潰堤才發現已經過載。",1],["不太確定什麼方式真的能有效紓壓，常靠滑手機、追劇或吃東西打發時間，但結束後常覺得更空虛。",2]],
+  a:"壓力、專業耗竭與自我照顧是助人者養成中不可或缺的一環。助人者本身不是不會疲憊或受傷，懂得辨識警訊與落實自我照顧，是維持專業效能與健康的基礎。"},
+ {d:5,q:"在社團、志工服務或人際關係中，當熟識的朋友或同學向你傾訴嚴重困擾，同時希望你隨時隨地回訊息、甚至私下密集陪他時，你會怎麼做？",
+  o:[["雖然覺得有點累，但因為是朋友，還是盡量秒回或陪到底，怕拒絕會傷感情。",2],["會直接說我這幾天狀態或時間有限，能陪他聊多久、什麼時候有空先講清楚，也會一起想還有哪些資源可以找。",4],["一開始答應得很滿，後來撐不住卻突然冷淡或消失，讓對方覺得被拋棄。",1],["會直接跟對方說我現在很忙，請他自己想辦法或去找輔導室，語氣可能比較生硬。",3]],
+  a:"界線處理不是冷漠無情，而是清楚辨識「什麼是我的責任、什麼是對方的責任」以及「我的時間與能量極限」。清晰且具溫度的界線，能保護雙方不陷入過度依賴或耗竭。"},
+ {d:5,q:"你如何看待助人關係中的「多重關係」（例如既是同學、室友或社團夥伴，又扮演傾聽者或助人者的角色）？",
+  o:[["我覺得生活中本來就常身兼數職，只要大家出發點是好的，應該不會有太大問題。",3],["我覺得關係越親近越容易互相幫忙，界線太清楚反而顯得生疏、不夠真誠。",1],["跟熟人又聊心事又一起共事，有時候分不太清哪種身分在說話，我會留意這種混在一起的感覺是不是怪怪的。",4],["不太確定這會有什麼影響，通常遇到狀況再隨機應變。",2]],
+  a:"在學校、社團或社區中，多重角色與界線議題十分常見。提前辨識角色重疊可能造成的衝突與模糊，有助於培養專業敏感度。"},
+ {d:6,q:"當朋友或服務對象告訴你一個祕密，但你察覺其中可能涉及自傷、傷害他人或兒少受虐等安全風險時，你會如何思考？",
+  o:[["答應保密就是最高原則，就算很擔心也不敢告訴任何人，怕背叛對方的信任。",1],["雖然很怕一講出去就破壞信任，但只要涉及人身安全或違法受虐，還是會找老師或專業人員討論處理，並盡量讓對方知道。",4],["會先自己偷偷去問別的同學或上網查，但不確定該不該讓老師或專業人員知道。",2],["知道應該要尋求大人或老師協助，但心裡會很掙扎，擔心對方因此生氣或不再信任我。",3]],
+  a:"倫理與法律議題是助人專業的核心。保密並非毫無限制，當涉及生命安全或法律責任時，助人者需在尊重當事人、維護安全與遵守倫理規範之間做出審慎抉擇。"},
+ {d:6,q:"在面對複雜的兩難情境（例如想幫忙卻超出自己目前的能力範圍，或面臨法規、機構規定與個人同情心的拉扯）時，你認為最適合的做法是？",
+  o:[["憑著直覺和一腔熱血先做了再說，事後再看結果如何。",2],["既然這麼複雜又容易做錯，乾脆不要碰或交給別人處理就好。",1],["會先冷靜下來想一想利弊，盡量挑一個看起來傷害最小的作法。",3],["遇到自己拿不準或超過能力的事，不會硬扛，會先去問老師、督導或查清楚規定再決定怎麼做。",4]],
+  a:"在助人專業養成中，面對倫理兩難與能力限制時，尋求督導、查閱倫理守則與評估自身勝任程度，是負責任且成熟的專業態度。"},
+ {d:-1,q:"綜合目前對助人工作的想像，你認為自己現階段最需要培養的是什麼？",
+  o:[["多學一點話術或安慰人的技巧，這樣以後遇到別人難過時才知道怎麼回。",2],["除了學技巧和認識不同的人，也想慢慢弄清楚自己的界線、情緒和盲點，邊做邊跟老師或夥伴討論。",4],["只要保持熱心和愛心就夠了，其他等以後真正進職場再說。",1],["多累積和不同類型的人相處的經驗，看看自己到底適不適合這條路。",3]],
+  a:"助人者的效能來自「人格成熟度／自我了解」與「專業知識、技巧及倫理素養」的整合。高中與大學階段正是累積生命經驗、培養覺察與奠定基礎的黃金時期。"}
+];
+var TAGS = DIMS.concat(["綜合反思與養成"]);
+var BANDS = [
+ {min:48,max:60,title:"高度適性與良好養成基礎",read:"你目前對助人工作展現出清晰的興趣、較高的自我覺察，以及對界線、多元文化與倫理責任的初步理解。你能夠較平穩地看待不確定性與他人的改變步調，也懂得照顧自己的身心狀態。",advice:"建議可進一步透過志工實務、服務學習、個案研討或督導經驗，檢驗自己在真實情境中的應對；同時持續保持謙卑與反思，避免因自我感覺良好而忽略新的盲點。"},
+ {min:36,max:47,title:"具備潛力，處於探索與建構期",read:"你對助人工作有不錯的興趣與善意，但在某些特定面向（例如容易急著給建議、界線拿捏猶豫、面對衝突或文化差異時感到卡關，或對自我議題尚未深入梳理）仍有成長空間。這對高中生與大學生而言非常正常且具可塑性。",advice:"建議對照「七大核心面向得分表」，找出得分較低的 1～2 個面向作為近期學習重點。可多參與自我探索團體、閱讀相關實務書籍、與師長或學長姐討論，逐步建立更穩固的內在支持。"},
+ {min:24,max:35,title:"建議先釐清動機與深化自我認識",read:"你目前可能對助人工作抱有憧憬或好奇，但對工作的真實樣貌、情緒負荷、界線原則或自身動機仍有較多模糊或拉扯之處。有時可能會不自覺想扮演拯救者、過度承擔他人情緒，或對陌生價值觀感到抗拒。",advice:"建議先不急著替自己貼上「適不適合」的標籤，而是把這份分數當作一張「起點地圖」。可先從認識自己的情緒模式、家庭經驗與價值觀開始，並透過多元體驗觀察自己與不同人群互動時的真實感受。"},
+ {min:15,max:23,title:"適合重新檢視方向或先累積基礎經驗",read:"目前的作答顯示，你現階段在助人工作所需的心理準備、界線意識、倫理敏感度或內在動機上，可能面臨較多挑戰，或目前對這類工作的日常樣貌與要求還不夠熟悉。",advice:"助人工作並非唯一有價值的領域，不同性格與專長在各行各業都能發光。若你仍想探索，建議先降低對自己的要求，透過課程、講座或觀察他人工作型態慢慢了解；若發現自己更適合其他領域，及早調整方向也是很棒的自我認識。"}
+];
+var REINFORCE = [
+ ["興趣","多接觸不同助人場域（如學校輔導室、社福機構、社區據點、線上或實體志工），觀察實務工作者的日常，練習「先好奇與理解，再談建議」。"],
+ ["助人動機","定期問自己：「我這麼想幫他，是為了他的需要，還是為了緩解我的焦慮或證明我的價值？」學習尊重他人決定與改變的速度。"],
+ ["個人特質","練習在團體或討論中停留於「不知道」與「先聽聽看」的時刻，並學習用建設性態度接收他人回饋，減少防衛或過度討好。"],
+ ["多元文化價值觀","閱讀不同族群、性別、世代或社經背景的生命故事，覺察自己習以為常的「理所當然」，培養文化謙遜與同理脈絡的能力。"],
+ ["個人議題處理","留意情緒起伏與壓力訊號，建立固定的身心調適方法；在安全且合適的脈絡下，探索原生家庭與重要關係對自己的影響。"],
+ ["界線處理","練習清楚表達「我可以做到什麼、我目前沒辦法做到什麼」，分辨自己的責任與他人的責任，並留意生活與助人角色重疊時的影響。"],
+ ["倫理與道德觀","熟悉保密原則、例外情況（如危及生命安全或法定通報）與專業倫理守則的基本概念，遇到兩難時懂得求助與討論，不獨自硬撐。"]
+];
+var CG = "https://collego.edu.tw/";
+var L76 = "https://collego.edu.tw/Highschool/MajorIntro?current_major_id=76&current_college_id=10";
+var L81 = "https://collego.edu.tw/Highschool/MajorIntro?current_major_id=81&current_college_id=10";
+var L82 = "https://collego.edu.tw/Highschool/MajorIntro?current_major_id=82&current_college_id=10";
+var ART = [
+ ["國立臺灣師範大學","教育心理與輔導學系","輔導諮商學類","文組取向為主（聚焦心理、諮商與學校輔導）",L81],
+ ["國立彰化師範大學","輔導與諮商學系","輔導諮商學類","文組取向為主（學校與社區諮商輔導）",L81],
+ ["國立臺北教育大學","心理與諮商學系","輔導諮商學類","文組取向為主（心理學與諮商輔導）",L81],
+ ["國立屏東大學","教育心理與輔導學系","輔導諮商學類","文組取向為主（教育心理與諮商輔導）",L81],
+ ["臺北市立大學","心理與諮商學系","輔導諮商學類","文組取向為主（心理與諮商輔導）",L81],
+ ["中國文化大學","心理輔導學系","輔導諮商學類","文組為主",L81],
+ ["國立臺灣大學","社會工作學系","社會工作學類","文組取向為主（社會工作與社會福利）",L76],
+ ["國立臺北大學","社會工作學系","社會工作學類","文組為主（社會工作實務與政策）",L76],
+ ["國立中正大學","社會福利學系","社會工作學類","文組為主（社會福利與社會工作）",L76],
+ ["東吳大學","社會工作學系","社會工作學類","文組為主",L76],
+ ["實踐大學","社會工作學系（台北／高雄校區）","社會工作學類","文組為主",L76],
+ ["靜宜大學","社會工作與兒童少年福利學系","社會工作學類","文組為主",L76],
+ ["玄奘大學","應用心理學系","心理學類","文組為主",CG],
+ ["佛光大學","心理學系","心理學類","文組為主",CG],
+ ["國立中正大學","犯罪防治學系","犯罪防治學類","跨社會心理與法政取向（涉司法社工、矯治輔導與犯罪心理）",L82],
+ ["銘傳大學","犯罪防治學系（桃園校區）","犯罪防治學類","跨社會心理與法政取向",L82]
+];
+var SCI = [
+ ["國立政治大學","心理學系","心理學類","升學考科涉數A、自然等理組科目，實際學習涵蓋多元心理領域（以當年度簡章為準）",CG],
+ ["國立臺灣大學","心理學系","心理學類","理組取向為主（實驗、認知、神經與臨床心理取向）",CG],
+ ["國立成功大學","心理學系","心理學類","理組取向為主（認知、知覺、神經與臨床心理取向）",CG],
+ ["國立中正大學","心理學系","心理學類","理組取向為主（實驗、認知、臨床與工商心理取向）",CG],
+ ["高雄醫學大學","心理學系","心理學類","理組取向為主（偏臨床與健康心理取向）",CG],
+ ["中山醫學大學","心理學系","心理學類","理組取向為主（偏臨床與醫學心理取向）",CG],
+ ["亞洲大學","心理學系","心理學類","涉理組取向（含臨床與應用心理組別，依當年度招生分組為準）",CG],
+ ["中原大學","心理學系","心理學類","涉理組取向（心理科學與應用取向，依當年度招生分組為準）",CG]
+];
+
+/* ---------- 狀態 ---------- */
+var LET = ["A","B","C","D"];
+var state = { view:"intro", idx:0, ans:new Array(Q.length).fill(-1) };
+var $ = function(id){ return document.getElementById(id); };
+var lastFocus = null;
+
+function show(view){
+  state.view = view;
+  $("viewIntro").hidden = view !== "intro";
+  $("viewQuiz").hidden = view !== "quiz";
+  $("viewResult").hidden = view !== "result";
+  window.scrollTo(0,0);
+}
+
+/* ---------- 測驗 ---------- */
+function renderQ(){
+  var i = state.idx, q = Q[i];
+  $("qCount").textContent = "第 " + (i+1) + " 題，共 " + Q.length + " 題";
+  var answered = state.ans.filter(function(a){return a>=0;}).length;
+  var pct = Math.round(answered / Q.length * 100);
+  $("qPct").textContent = "已完成 " + pct + "%";
+  $("progressFill").style.width = pct + "%";
+  $("progressBar").setAttribute("aria-valuenow", String(answered));
+  $("qBlock").className = COLORS[q.d < 0 ? 0 : q.d] + " qhead";
+  $("qTag").textContent = TAGS[q.d < 0 ? 7 : q.d];
+  $("qText").textContent = q.q;
+  var box = $("qOpts");
+  while (box.children.length > 1) box.removeChild(box.lastChild);
+  q.o.forEach(function(opt, k){
+    var lab = document.createElement("label"); lab.className = "opt";
+    var inp = document.createElement("input");
+    inp.type = "radio"; inp.name = "q" + i; inp.value = String(k);
+    inp.checked = state.ans[i] === k;
+    inp.addEventListener("change", function(){ state.ans[i] = k; $("btnNext").disabled = false; $("qHint").textContent = ""; renderProgressOnly(); });
+    var sp = document.createElement("span");
+    var b = document.createElement("b"); b.textContent = LET[k];
+    var t = document.createElement("em"); t.style.fontStyle = "normal"; t.textContent = opt[0];
+    sp.appendChild(b); sp.appendChild(t);
+    lab.appendChild(inp); lab.appendChild(sp); box.appendChild(lab);
+  });
+  $("btnPrev").style.visibility = i === 0 ? "hidden" : "visible";
+  $("btnNext").textContent = i === Q.length - 1 ? "查看結果" : "下一題";
+  $("btnNext").disabled = state.ans[i] < 0;
+  $("qHint").textContent = "";
+}
+function renderProgressOnly(){
+  var answered = state.ans.filter(function(a){return a>=0;}).length;
+  var pct = Math.round(answered / Q.length * 100);
+  $("qPct").textContent = "已完成 " + pct + "%";
+  $("progressFill").style.width = pct + "%";
+  $("progressBar").setAttribute("aria-valuenow", String(answered));
+}
+function next(){
+  if (state.ans[state.idx] < 0){ $("qHint").textContent = "請先選擇一個選項，才能前往下一題。"; return; }
+  if (state.idx < Q.length - 1){ state.idx++; renderQ(); $("qText").focus({preventScroll:true}); window.scrollTo(0,0); }
+  else { finish(); }
+}
+function prev(){ if (state.idx > 0){ state.idx--; renderQ(); window.scrollTo(0,0); } }
+
+/* ---------- 計分 ---------- */
+function total(){ return state.ans.reduce(function(s,a,i){ return s + (a>=0 ? Q[i].o[a][1] : 0); },0); }
+function bandOf(n){ for (var i=0;i<BANDS.length;i++){ if (n>=BANDS[i].min && n<=BANDS[i].max) return BANDS[i]; } return BANDS[3]; }
+function dimScores(){
+  return DIMS.map(function(name, d){
+    var sum=0, cnt=0;
+    Q.forEach(function(q,i){ if (q.d===d && state.ans[i]>=0){ sum += q.o[state.ans[i]][1]; cnt++; } });
+    return { name:name, pct: cnt ? Math.round(sum/(cnt*4)*100) : 0, sum:sum, max:cnt*4 };
+  });
+}
+function finish(){
+  if (state.ans.some(function(a){return a<0;})){ $("qHint").textContent = "仍有題目尚未作答，請回頭補答。"; return; }
+  var n = total(), b = bandOf(n);
+  $("rScore").textContent = String(n);
+  $("rTitle").textContent = b.min + " 至 " + b.max + " 分：" + b.title;
+  $("rRead").textContent = b.read;
+  $("rAdvice").textContent = b.advice;
+  var ds = dimScores();
+  var sorted = ds.slice().sort(function(x,y){ return x.pct - y.pct; });
+  var lowSet = {}; lowSet[sorted[0].name] = true; if (sorted[1] && sorted[1].pct < 100) lowSet[sorted[1].name] = true;
+  var box = $("rBars"); box.innerHTML = "";
+  ds.forEach(function(d){
+    var low = lowSet[d.name] && sorted[0].pct < 100;
+    var row = document.createElement("div"); row.className = "bar" + (low ? " low" : "");
+    var l = document.createElement("div"); l.className = "lbl"; l.textContent = d.name;
+    var tr = document.createElement("div"); tr.className = "track";
+    var f = document.createElement("div"); f.className = "fill"; f.style.width = d.pct + "%"; tr.appendChild(f);
+    var nm = document.createElement("div"); nm.className = "num"; nm.textContent = d.pct + "%";
+    row.appendChild(l); row.appendChild(tr); row.appendChild(nm); box.appendChild(row);
+  });
+  show("result");
+}
+
+/* ---------- 對話框 ---------- */
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function openModal(title, html, trigger){
+  lastFocus = trigger || document.activeElement;
+  $("dTitle").textContent = title;
+  $("dBody").innerHTML = html;
+  $("dBody").scrollTop = 0;
+  var ov = $("overlay");
+  ov.classList.add("open"); ov.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  $("dClose").focus();
+}
+function closeModal(){
+  var ov = $("overlay");
+  if (!ov.classList.contains("open")) return;
+  ov.classList.remove("open"); ov.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+function analysisHTML(){
+  var h = '<div class="callout">以下為每題的評估解析與選項加權（1 至 4 分，分數越高越貼近有效能助人者的養成取向）。標示「你的選擇」者為你本次的作答。</div>';
+  Q.forEach(function(q,i){
+    var me = state.ans[i];
+    h += '<div class="item"><h3>第 ' + (i+1) + ' 題【' + TAGS[q.d<0?7:q.d] + '】</h3><p>' + esc(q.q) + '</p>';
+    h += '<p><span class="chip me">你的選擇：' + LET[me] + '（' + q.o[me][1] + ' 分）</span></p>';
+    h += '<p>' + esc(q.o[me][0]) + '</p>';
+    h += '<p><strong>題目解析與加權說明：</strong>' + esc(q.a) + '</p><p>';
+    q.o.forEach(function(o,k){ h += '<span class="chip' + (k===me?' me':'') + '">' + LET[k] + '　' + o[1] + ' 分</span>'; });
+    h += '</p></div>';
+  });
+  return h;
+}
+function reinforceHTML(){
+  var ds = dimScores();
+  var h = '<div class="callout">下列為七大核心面向的補強方向。建議先從你得分比例較低的 1 至 2 個面向開始。</div>';
+  REINFORCE.forEach(function(r,i){
+    h += '<div class="item"><h3>' + esc(r[0]) + '</h3><p><span class="chip">你的得分比例 ' + ds[i].pct + '%</span></p><p>' + esc(r[1]) + '</p></div>';
+  });
+  return h;
+}
+function tbl(rows){
+  var h = '<div class="tablewrap"><table><thead><tr><th>學校</th><th>系所</th><th>ColleGo! 學類</th><th>組別／取向說明</th><th>ColleGo! 連結</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    h += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td><td><a href="' + r[4] + '" target="_blank" rel="noopener">前往 ColleGo!</a></td></tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+function schoolsHTML(){
+  var h = '<div class="callout"><strong>分類原則：</strong>依 ColleGo! 社會心理學群學類頁（社會工作學類 major_id=76、輔導諮商學類 major_id=81、犯罪防治學類 major_id=82）及各校升學考科採計與招生分組特性整理。台灣心理學系常見「諮商偏文、臨床偏理」，且部分心理學系（例如國立政治大學心理學系）採計數A、自然等理組科目，但校內學習涵蓋多元心理領域，因此不只看傳統領域印象。每個校系只列一次。<br><strong>查核提醒：</strong>實際分組、考科與名額請以各校當年度招生簡章及 ColleGo! 網頁為準；本表僅供探索參考，未涵蓋所有學校，且心理學類與部分學系的連結導向 ColleGo! 首頁，需自行搜尋校系名稱。</div>';
+  h += '<h3 class="grp">文組取向：人文社會與諮商輔導</h3>' + tbl(ART);
+  h += '<h3 class="grp sci">理組取向：自然科學與跨領域心理</h3>' + tbl(SCI);
+  return h;
+}
+
+/* ---------- 綁定 ---------- */
+function reset(){ state.idx = 0; state.ans = new Array(Q.length).fill(-1); }
+$("btnStart").addEventListener("click", function(){ reset(); show("quiz"); renderQ(); });
+$("btnNext").addEventListener("click", next);
+$("btnPrev").addEventListener("click", prev);
+$("btnRestart").addEventListener("click", function(){ closeModal(); reset(); show("intro"); });
+$("btnAnalysis").addEventListener("click", function(e){ openModal("各題評估解析", analysisHTML(), e.currentTarget); });
+$("btnReinforce").addEventListener("click", function(e){ openModal("補強方向參考", reinforceHTML(), e.currentTarget); });
+$("btnSchools").addEventListener("click", function(e){ openModal("國內心理及社工相關系所", schoolsHTML(), e.currentTarget); });
+$("dClose").addEventListener("click", closeModal);
+$("overlay").addEventListener("mousedown", function(e){ if (e.target === $("overlay")) closeModal(); });
+document.addEventListener("keydown", function(e){
+  var open = $("overlay").classList.contains("open");
+  if (open && e.key === "Escape"){ e.preventDefault(); closeModal(); return; }
+  if (open && e.key === "Tab"){
+    var f = $("dialog").querySelectorAll('button,a[href],[tabindex]:not([tabindex="-1"])');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length-1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+</script>
+</body>
+</html>
